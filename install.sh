@@ -462,7 +462,7 @@ do_diagnose(){
   if [ -n "$cu" ] && [ -n "$cuh" ]; then
     echo "  用户 $cu 全局 AppleLanguages: $(sudo -u "$cu" defaults read -g AppleLanguages 2>/dev/null | tr -d '\n ' || echo '?')"
     echo "  Siri 语言: $(sudo -u "$cu" defaults read com.apple.assistant.backedup 'Session Language' 2>/dev/null || echo '未设置')"
-    echo "    (两者首项须一致且为 AI 支持语言；新 Siri 目前只认英文——系统语言设中文会掉新 Siri，中文界面请走 perapp-zh)"
+    echo "    (两者首项须一致且为 AI 支持语言；新 Siri 不支持简体中文，繁体中文需 macOS 27.3 及以上，见 README「中文界面」)"
     pz="$cuh/Library/Application Support/perapp-zh"
     if [ -f "$pz/manifest.txt" ]; then
       echo "  perapp-zh: 已汉化 $(grep -c '' "$pz/manifest.txt" 2>/dev/null) 项；系统设置代理 $(launchctl print "gui/$cuid/local.settings-zh-agent" 2>/dev/null | grep -q 'state = running' && echo '运行中' || echo '未运行')；深链接处理器 $([ -x "$pz/lshandler" ] && sudo -u "$cu" "$pz/lshandler" get x-apple.systempreferences 2>/dev/null || echo '?')"
